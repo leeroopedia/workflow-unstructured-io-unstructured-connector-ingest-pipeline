@@ -1,0 +1,31 @@
+# Example: Process local documents with HuggingFace embeddings
+#
+# This example processes a local text file and generates embeddings
+# using the HuggingFace sentence-transformers provider. The embeddings
+# are included in the output JSON alongside the structured elements.
+#
+# Prerequisites:
+#   pip install unstructured-ingest sentence-transformers
+#
+# Usage:
+#   python scripts/run_pipeline.py --config config/examples/local_with_embeddings.yaml
+
+source:
+  type: local
+  input_path: example-docs/book-war-and-peace-1p.txt
+
+processing:
+  strategy: auto
+  num_processes: 0
+  metadata_exclude: "coordinates,filename,file_directory,metadata.data_source.date_created,metadata.data_source.date_modified,metadata.data_source.date_processed,metadata.data_source.filesize_bytes,metadata.last_modified,metadata.detection_class_prob,metadata.parent_id,metadata.category_depth"
+  reprocess: true
+  verbose: true
+  work_dir: workdir/embed
+
+embedding:
+  enabled: true
+  provider: huggingface
+
+destination:
+  type: local
+  output_dir: structured-output/embed

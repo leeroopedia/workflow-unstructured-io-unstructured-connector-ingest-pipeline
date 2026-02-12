@@ -1,0 +1,36 @@
+# Example: Ingest from S3 and write to Elasticsearch
+#
+# This example ingests documents from an S3 bucket, processes them,
+# and writes the structured elements to an Elasticsearch index.
+#
+# Prerequisites:
+#   - Running Elasticsearch instance
+#   - AWS credentials configured (or use anonymous for public buckets)
+#   - pip install unstructured-ingest[s3,elasticsearch]
+#
+# Usage:
+#   python scripts/run_pipeline.py --config config/examples/s3_to_elasticsearch.yaml
+
+source:
+  type: s3
+  remote_url: "s3://your-bucket/documents/"
+  # Set anonymous: true for public buckets, or configure AWS credentials
+
+processing:
+  strategy: fast
+  num_processes: 0
+  reprocess: true
+  verbose: true
+  work_dir: workdir/s3-to-es
+  download_dir: download/s3-to-es
+
+embedding:
+  enabled: false
+
+destination:
+  type: elasticsearch
+  extra:
+    hosts: "http://localhost:9200"
+    index_name: "unstructured-documents"
+    # username: "elastic"
+    # password: "changeme"

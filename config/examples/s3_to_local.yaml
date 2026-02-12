@@ -1,0 +1,30 @@
+# Example: Ingest PDFs from a public S3 bucket to local filesystem
+#
+# This example uses anonymous access to a public S3 bucket containing
+# a small set of PDF files, processes them with the hi_res strategy,
+# and writes structured JSON output to a local directory.
+#
+# Usage:
+#   python scripts/run_pipeline.py --config config/examples/s3_to_local.yaml
+
+source:
+  type: s3
+  remote_url: "s3://utic-dev-tech-fixtures/small-pdf-set/"
+  anonymous: true
+
+processing:
+  strategy: hi_res
+  num_processes: 0
+  metadata_exclude: "coordinates,filename,file_directory,metadata.data_source.date_processed,metadata.data_source.filesize_bytes,metadata.last_modified,metadata.detection_class_prob,metadata.parent_id,metadata.category_depth"
+  reprocess: true
+  verbose: true
+  work_dir: workdir/s3
+  download_dir: download/s3
+  preserve_downloads: true
+
+embedding:
+  enabled: false
+
+destination:
+  type: local
+  output_dir: structured-output/s3
